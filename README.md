@@ -2,9 +2,13 @@
 
 A compact 2-layer wearable board designed in KiCad. An ESP32-C3 (BLE + Wi-Fi) reads a MAX30102 pulse-oximetry sensor over I2C, runs from a single-cell LiPo with on-board charging and USB/battery load sharing, and is programmed and debugged over USB-C.
 
-> **Status:** Rev A schematic and 2-layer PCB layout complete. KiCad DRC: 0 errors. Not yet fabricated.
+> **Status:** Rev A schematic and 2-layer PCB layout complete. ERC: 0 errors / 0 warnings, DRC: 0 errors, 0 unconnected. Not yet fabricated.
 
-| Top | Bottom (sensor side) |
+| 3D top | 3D bottom (sensor side) |
+|---|---|
+| ![3D top](docs/3d-top.png) | ![3D bottom](docs/3d-bottom.png) |
+
+| Layout top | Layout bottom |
 |---|---|
 | ![PCB top](docs/pcb-top.png) | ![PCB bottom](docs/pcb-bottom.png) |
 
@@ -45,7 +49,8 @@ Full schematic: [docs/schematic.pdf](docs/schematic.pdf)
 
 ## Verification
 
-- **DRC (KiCad 7.0.11): 0 errors**, 0 unconnected items. Remaining items are warnings only (silkscreen overlaps and library-path notices). Report: [docs/drc-report.txt](docs/drc-report.txt)
+- **ERC (KiCad 10): 0 errors, 0 warnings.** Two library-version notices are excluded with a written reason (Q1 uses the SOT-23 G-S-D PMOS symbol embedded in the schematic; J1 keeps the USB-C symbol whose shield pin matches the footprint's S1 pads). Screenshot: [docs/erc-kicad10.png](docs/erc-kicad10.png)
+- **DRC (KiCad 10): 0 errors, 0 unconnected items, 0 schematic-parity issues.** Remaining items are silkscreen warnings only. Screenshot: [docs/drc-kicad10.png](docs/drc-kicad10.png), report: [docs/drc-report.txt](docs/drc-report.txt)
 - Schematic netlist checked net-by-net against the design intent (25 nets).
 - Footprints for USB-C, ESP32-C3-MINI-1 (Espressif official library) and MAX30102 taken from manufacturer / KiCad libraries.
 
@@ -72,10 +77,10 @@ Sleep: ESP32-C3 deep sleep about 5 µA + two LDO quiescent currents about 55 µA
 ```
 hardware/      KiCad project (schematic, PCB, project libraries for ESP32-C3-MINI-1)
 fabrication/   Gerbers + drill (gerbers.zip), BOM (bom.csv), pick-and-place (positions.csv)
-docs/          Schematic PDF, PCB images, block diagram, DRC report
+docs/          Schematic PDF, 3D renders, PCB images, block diagram, ERC/DRC results
 ```
 
-Open `hardware/esp32c3-wearable-ppg.kicad_pro` in KiCad 8 or newer (the files were created in KiCad 7 and upgrade automatically).
+Open `hardware/esp32c3-wearable-ppg.kicad_pro` in KiCad 7 or newer (newer versions upgrade the files automatically).
 
 ## Author
 

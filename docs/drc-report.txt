@@ -1,7 +1,7 @@
 ** Drc report for esp32c3-wearable-ppg.kicad_pcb **
-** Created on 2026-11-27 11:56:24 **
+** Created on 2026-11-27 12:37:03 **
 
-** Found 102 DRC violations **
+** Found 101 DRC violations **
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
     @(115.6000 mm, 110.1700 mm): Reference 'R3'
@@ -10,6 +10,10 @@
     Rule: board setup constraints silk; Severity: warning
     @(115.6000 mm, 110.1700 mm): Reference 'R3'
     @(115.6000 mm, 109.9600 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(115.6000 mm, 106.0000 mm): Reference 'U3'
+    @(116.2000 mm, 106.1350 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
     @(115.6000 mm, 106.8400 mm): Line on F.Silkscreen
@@ -38,10 +42,6 @@
     Rule: board setup constraints silk; Severity: warning
     @(102.0000 mm, 125.6000 mm): PCB Text '+' on F.Silkscreen
     @(101.4400 mm, 125.7400 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(115.6000 mm, 106.0000 mm): Reference 'U3'
-    @(116.2000 mm, 106.1350 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
     @(123.5400 mm, 128.7500 mm): PCB Text 'GND' on F.Silkscreen
@@ -292,10 +292,6 @@
 [lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
     Local override; Severity: warning
     @(120.4000 mm, 124.0000 mm): Footprint C12
-[silk_edge_clearance]: Silkscreen clipped by board edge
-    Rule: board setup constraints silk; Severity: warning
-    @(102.0000 mm, 102.0000 mm): Arc on Edge.Cuts
-    @(109.6000 mm, 102.2000 mm): PCB Text 'ESP32-C3 WEARABLE PPG' on F.Silkscreen
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; Severity: warning
     @(146.0000 mm, 102.0000 mm): Line on Edge.Cuts
